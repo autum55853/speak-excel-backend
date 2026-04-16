@@ -1,0 +1,50 @@
+{
+  "permissions": {
+    "allow": ["Edit(~/.npm/**)", "Read(~/.npm/**)"],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(sudo *)",
+      "Bash(git push *)",
+      "Bash(git reset --hard *)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true,
+    "network": {
+      "allowLocalBinding": true,
+      "allowedDomains": [
+        "registry.npmjs.org",
+        "*.npmjs.org",
+        "*.github.com",
+        "github.com",
+        "*.githubusercontent.com",
+        "*.supabase.co"
+      ]
+    }
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/protect-files.sh"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '=== 專案關鍵規則提醒 ===\n- 型別定義集中在 src/types/index.ts，欄位 snake_case\n- 回應格式：201 建立成功 / 204 無內容 / 404 不存在 / 409 衝突\n- Supabase Service Role Key 禁止 commit 或寫入 log\n- 路由只做 HTTP 處理，禁止在 index.ts 寫業務邏輯\n- 刪除量具時 gauge_id 由 DB 自動設 NULL，程式碼不需處理'"
+          }
+        ]
+      }
+    ]
+  }
+}

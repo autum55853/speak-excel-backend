@@ -17,7 +17,7 @@ speak-excel/
 backend/
 ├── src/
 │   ├── index.ts          # 進入點：建立 Express app、掛載路由
-│   ├── lib/
+│   ├── config/
 │   │   └── supabase.ts   # Supabase client 初始化（單例）
 │   ├── routes/
 │   │   ├── gauges.ts     # /api/gauges 相關路由

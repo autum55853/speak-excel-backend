@@ -20,10 +20,11 @@ npm run typecheck # 只做型別檢查，不產出檔案
 ## 關鍵規則
 
 - 環境變數必須在 `.env` 設定（參考 `.env.example`），`.env` 不納入版控
-- Supabase 使用 **Service Role Key**（非 anon key），僅限後端使用
+- Supabase 使用 **Service Role Key**（非 anon key），僅限後端使用，禁止寫死於程式碼
 - 所有路由集中在 `src/routes/`，進入點 `src/index.ts` 只負責掛載
 - 型別定義集中在 `src/types/index.ts`，欄位名稱使用 `snake_case`（對應資料庫）
-- 刪除量具時 `gauge_id` 設為 NULL（不影響已存在的檢查表），由 DB constraint 保證
+- 功能開發請先建立 `docs/plans/YYYY-MM-DD-<feature>.md`；完成後移至 `docs/plans/archive/`
+- 新增路由後須同步更新本檔案的 API 端點表及 `docs/ARCHITECTURE.md`
 
 ## API 端點
 
@@ -41,5 +42,15 @@ npm run typecheck # 只做型別檢查，不產出檔案
 
 ## 詳細文件
 
-- `./docs/ARCHITECTURE.md` — 架構、目錄結構、DB Schema
-- `./docs/DEVELOPMENT.md` — 開發規範、環境設定
+- `./docs/ARCHITECTURE.md` — 架構、目錄結構、DB Schema、請求流程
+- `./docs/DEVELOPMENT.md` — 開發規範、命名規則、環境設定、錯誤處理
+- `./docs/plans/` — 進行中的開發計劃
+- `./docs/plans/archive/` — 已完成的開發計劃
+
+## 必要遵守項目
+
+- 型別定義集中在 `src/types/index.ts`，欄位名稱一律使用 `snake_case`，禁止在路由檔案內散落 interface
+- 路由模組只負責 HTTP 處理，資料庫操作集中於路由中直接呼叫 supabase client，禁止在 `src/index.ts` 內寫業務邏輯
+- 刪除量具時 `gauge_id` 設為 NULL（不影響已存在的檢查表），由 DB constraint 保證，程式碼不需額外處理
+- 回應格式統一：成功建立回傳 201、成功但無內容回傳 204、衝突回傳 409、不存在回傳 404
+- `SUPABASE_SERVICE_ROLE_KEY` 屬高權限金鑰，禁止 commit 至版控，禁止記錄於 log
