@@ -10,18 +10,21 @@ Express + TypeScript + Supabase PostgreSQL
 ## 常用指令
 
 ```bash
-npm install       # 安裝相依套件
-npm run dev       # 啟動開發伺服器（tsx watch，支援熱重載）
-npm run build     # TypeScript 編譯至 dist/
-npm run start     # 執行編譯後的正式版本
-npm run typecheck # 只做型別檢查，不產出檔案
+npm install              # 安裝相依套件
+npm run dev              # 啟動開發伺服器（tsx watch，支援熱重載）
+npm run build            # TypeScript 編譯至 dist/
+npm run start            # 執行編譯後的正式版本
+npm run typecheck        # 只做型別檢查，不產出檔案
+npm test                 # 執行所有測試（單次）
+npm run test:watch       # 執行測試（監聽模式）
 ```
 
 ## 關鍵規則
 
 - 環境變數必須在 `.env` 設定（參考 `.env.example`），`.env` 不納入版控
 - Supabase 使用 **Service Role Key**（非 anon key），僅限後端使用，禁止寫死於程式碼
-- 所有路由集中在 `src/routes/`，進入點 `src/index.ts` 只負責掛載
+- Express app 定義在 `src/app.ts`，`src/index.ts` 只負責啟動 server（`listen`）
+- 所有路由集中在 `src/routes/`，掛載於 `src/app.ts`
 - 型別定義集中在 `src/types/index.ts`，欄位名稱使用 `snake_case`（對應資料庫）
 - 功能開發請先建立 `docs/plans/YYYY-MM-DD-<feature>.md`；完成後移至 `docs/plans/archive/`
 - 新增路由後須同步更新本檔案的 API 端點表及 `docs/ARCHITECTURE.md`

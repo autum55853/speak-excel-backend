@@ -35,12 +35,27 @@
 ## 新增路由步驟
 
 1. 在 `src/routes/` 建立新檔案（如 `users.ts`）
-2. 在 `src/index.ts` 匯入並掛載：
+2. 在 `src/app.ts` 匯入並掛載：
    ```typescript
    import { usersRouter } from './routes/users.js'
    app.use('/api/users', usersRouter)
    ```
 3. 更新 `CLAUDE.md` 的 API 端點表
+
+---
+
+## 測試
+
+使用 **Vitest + supertest**，mock Supabase client 進行 HTTP 層測試。
+
+```bash
+npm test            # 單次執行
+npm run test:watch  # 監聽模式
+```
+
+**架構重點：** Express app 定義在 `src/app.ts`（export `app`），`src/index.ts` 只做 `listen`。測試直接匯入 `app`，不啟動 server。
+
+測試檔案位於 `src/__tests__/`，詳細規範見 `.claude/rules/testing.md`。
 
 ---
 
