@@ -47,6 +47,7 @@ npm run test:watch       # 執行測試（監聽模式）
 
 - `./docs/ARCHITECTURE.md` — 架構、目錄結構、DB Schema、請求流程
 - `./docs/DEVELOPMENT.md` — 開發規範、命名規則、環境設定、錯誤處理
+- `./docs/DEPLOYMENT.md` — Render 部署步驟、環境變數設定、CI/CD 說明
 - `./docs/plans/` — 進行中的開發計劃
 - `./docs/plans/archive/` — 已完成的開發計劃
 
