@@ -55,7 +55,7 @@ npm run test:watch  # 監聽模式
 
 **架構重點：** Express app 定義在 `src/app.ts`（export `app`），`src/index.ts` 只做 `listen`。測試直接匯入 `app`，不啟動 server。
 
-測試檔案位於 `src/__tests__/`，詳細規範見 `.claude/rules/testing.md`。
+測試檔案與原始碼共置（co-located），命名為 `*.test.ts`，詳細規範見 `.claude/rules/testing.md`。
 
 ---
 
