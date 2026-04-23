@@ -20,7 +20,7 @@ checklistsRouter.get('/:id', async (req, res) => {
 
   const { data, error } = await supabase
     .from('checklists')
-    .select('*, checklist_rows(*)')
+    .select('*, checklist_rows(*, gauges(name))')
     .eq('id', id)
     .order('sort_order', { referencedTable: 'checklist_rows', ascending: true })
     .single()

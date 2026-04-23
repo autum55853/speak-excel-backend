@@ -82,3 +82,20 @@ CREATE TABLE checklist_rows (
 ```
 
 目前無 JWT 驗證（單機內網使用），若未來需要可加入 Supabase Auth middleware。
+
+---
+
+## 查詢策略
+
+### GET /api/checklists/:id — PostgREST Embedded Join
+
+```ts
+supabase
+  .from('checklists')
+  .select('*, checklist_rows(*, gauges(name))')
+  .eq('id', id)
+  .order('sort_order', { referencedTable: 'checklist_rows', ascending: true })
+  .single()
+```
+
+`gauges(name)` 使用 PostgREST embedded join，透過 `checklist_rows.gauge_id → gauges.id` FK 在單一查詢中取得量具名稱。前端可直接讀取 `row.gauges?.name`，不需額外呼叫 `/api/gauges`。
