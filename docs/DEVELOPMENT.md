@@ -13,6 +13,14 @@
    SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
    ```
 
+   > **常見錯誤：`SUPABASE_URL` 格式錯誤**
+   >
+   > `SUPABASE_URL` 必須是 **Project URL**（純 base URL），**不可加 `/rest/v1` 等路徑**：
+   > - 正確：`https://xxxxxxxxxxxx.supabase.co`
+   > - 錯誤：`https://xxxxxxxxxxxx.supabase.co/rest/v1`
+   >
+   > `@supabase/supabase-js` SDK 會自動組合完整路徑；若填入 REST API URL，SDK 呼叫時會得到 `Invalid path specified in request URL` 錯誤。
+
 3. 安裝相依套件並啟動：
    ```bash
    npm install
