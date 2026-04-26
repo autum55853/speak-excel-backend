@@ -25,7 +25,8 @@ backend/
 │   │   ├── gauges.ts          # /api/gauges 相關路由
 │   │   ├── gauges.test.ts     # 量具 API 單元測試
 │   │   ├── checklists.ts      # /api/checklists 相關路由
-│   │   └── checklists.test.ts # 檢查表 API 單元測試
+│   │   ├── checklists.test.ts # 檢查表 API 單元測試
+│   │   └── templates.ts       # /api/templates 相關路由（multer 上傳 + Storage）
 │   └── types/
 │       └── index.ts      # TypeScript 型別定義（對應 DB schema）
 ├── dist/                 # 編譯輸出（不納入版控）
@@ -66,12 +67,24 @@ CREATE TABLE checklist_rows (
   inspection_item TEXT,
   remark TEXT
 );
+
+-- 模板（元資料）
+CREATE TABLE excel_templates (
+  id            UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name          VARCHAR(200) NOT NULL UNIQUE,
+  filename      VARCHAR(255) NOT NULL,
+  data_start_row INT NOT NULL DEFAULT 2,
+  created_at    TIMESTAMPTZ DEFAULT NOW()
+);
+-- 實際 .xlsx 檔案存於 Supabase Storage bucket: excel-templates（private）
+-- 存放路徑：{id}.xlsx
 ```
 
 **關鍵約束：**
 - `gauges.name` 有 UNIQUE 限制，新增前須檢查重複（HTTP 409）
 - `checklist_rows.checklist_id` 刪除時 CASCADE
 - `checklist_rows.gauge_id` 刪除量具時設為 NULL
+- `excel_templates.name` 有 UNIQUE 限制，重複時回傳 409
 
 ---
 

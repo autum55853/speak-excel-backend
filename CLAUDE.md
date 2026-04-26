@@ -42,6 +42,10 @@ npm run test:watch       # 執行測試（監聽模式）
 | POST | `/api/checklists` | 新增檢查表（含 rows） |
 | PUT | `/api/checklists/:id` | 更新檢查表（rows 全部替換） |
 | DELETE | `/api/checklists/:id` | 刪除檢查表 |
+| GET | `/api/templates` | 取得所有模板元資料 |
+| POST | `/api/templates` | 上傳模板（multipart/form-data，.xlsx） |
+| GET | `/api/templates/:id/file` | 下載模板 .xlsx 檔案 |
+| DELETE | `/api/templates/:id` | 刪除模板（Storage + DB） |
 
 ## 詳細文件
 
